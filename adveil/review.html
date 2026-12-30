@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Adveil 動作確認ページ｜Lazul Works</title>
+<style>
+  body { margin: 0; background: #fff; color: #1c1c1e; font: 16px/1.8 -apple-system, "Hiragino Sans", sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 24px 20px 160px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .lead { color: #6e6e73; font-size: 14px; margin: 0 0 24px; }
+  h2 { font-size: 17px; margin: 32px 0 8px; }
+  p { margin: 0 0 16px; }
+  .demo { display: flex; align-items: center; justify-content: center; margin: 16px auto; color: #fff; font-weight: 700; letter-spacing: .1em; }
+  .a { width: 300px; height: 250px; background: #3a7bd5; }
+  .b { width: 320px; height: 100px; background: #2e9e6a; }
+  .c { width: 300px; height: 250px; background: #8e5bd0; }
+  .sticky { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; background: #f2f2f7; padding: 6px 0; }
+  .s { width: 320px; height: 50px; background: #d9822b; margin: 0; }
+  ol { padding-left: 1.4em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Adveil 動作確認ページ</h1>
+  <p class="lead">このページの「広告」は、すべて動作確認のために作った見本です。実在の広告や他社の内容は含みません。</p>
+
+  <h2>確かめられること</h2>
+  <ol>
+    <li>見本広告A・Bが、覆いで隠れます。</li>
+    <li>画面の下に貼り付く見本広告は、自動で閉じます（メニューの「動く広告を自動で閉じる」をオフにすると、覆いと×が付きます）。</li>
+    <li>見本広告Cは判定リストに無い枠です。メニューの「選んで隠す」を押してから枠を押すと隠れ、再読み込みしても隠れたままです。</li>
+    <li>メニューの「このサイトで使う」をオフにすると、すべての覆いが外れます。</li>
+  </ol>
+
+  <h2>記事の本文</h2>
+  <p>ここは記事の本文の見本です。Adveilは広告を消さずに上から覆うので、本文や写真の位置はずれません。</p>
+  <div id="div-gpt-ad-review-a" class="demo a">見本広告A</div>
+  <p>本文のつづきです。覆いの見た目は、メニューの「見た目」で背景色・グレー・自動・ぼかしから選べます。覆いの中央の文字は「文字」で変えられます。</p>
+  <ins class="adsbygoogle demo b" style="display:flex">見本広告B</ins>
+  <p>本文のつづきです。広告ではないものを覆ってしまったときは、覆いの左下の「表示」で戻せます。</p>
+  <div class="demo c">見本広告C（判定リストに無い枠）</div>
+  <p>本文の終わりです。</p>
+</main>
+<div class="sticky"><div id="div-gpt-ad-review-sticky" class="demo s">画面下の見本広告</div></div>
+</body>
+</html>
