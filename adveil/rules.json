@@ -1,0 +1,394 @@
+{
+  "format": 1,
+  "version": 2026123002,
+  "groups": [
+    {
+      "name": "Google系（AdSense・GPT/Ad Manager・AdX）",
+      "sources": [
+        "https://developers.google.com/adsense/platforms/direct/ad-tags?hl=ja",
+        "https://developers.google.com/publisher-tag/guides/learn-basics",
+        "https://raw.githubusercontent.com/easylist/easylist/master/easylist/easylist_general_hide.txt"
+      ],
+      "selectors": [
+        "ins.adsbygoogle",
+        "[id^=\"google_ads_iframe\"]",
+        "[id^=\"div-gpt-ad\"]",
+        "[data-ad-slot]",
+        "[data-google-query-id]",
+        "iframe[id^=\"aswift_\"]",
+        "iframe[title=\"3rd party ad content\"]",
+        "iframe[title=\"Advertisement\"]",
+        "iframe[aria-label=\"Advertisement\"]",
+        "amp-ad",
+        "amp-embed",
+        "amp-sticky-ad",
+        "div[id^=\"div-gpt-\"]",
+        "div[id^=\"gpt_ad_\"]",
+        "iframe[name^=\"google_ads_iframe\"]"
+      ]
+    },
+    {
+      "name": "Googleの全画面広告（vignette・interstitial）",
+      "sources": [
+        "https://support.google.com/adsense/answer/9305577",
+        "https://raw.githubusercontent.com/easylist/easylist/master/easylist/easylist_general_hide.txt"
+      ],
+      "selectors": [
+        "ins.adsbygoogle-noablate",
+        "[id^=\"gpt_unit_\"]"
+      ]
+    },
+    {
+      "name": "Yahoo!広告（YDA/YADS）",
+      "sources": [
+        "https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/JapaneseFilter/sections/specific.txt",
+        "https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/JapaneseFilter/sections/adservers.txt"
+      ],
+      "selectors": [
+        "[id^=\"yads\"]",
+        ".yads_ad",
+        ".yadsOverlay",
+        "#yadsOverlayUnit"
+      ]
+    },
+    {
+      "name": "国内のアドネットワーク・SSP・アフィリエイト（i-mobile, nend, fluct, Geniee, Zucks, Gunosy, AMoAd, A8.net, DMM）",
+      "sources": [
+        "https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/JapaneseFilter/sections/general_elemhide.txt",
+        "https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/JapaneseFilter/sections/specific.txt",
+        "https://raw.githubusercontent.com/easylist/easylist/master/easylist/easylist_specific_hide.txt"
+      ],
+      "selectors": [
+        "#im_panel",
+        "#im_panel_pc",
+        "#im_panel_pc_left",
+        "div[id^=\"imobile_ad_\"]",
+        "[id^=\"nend_\"]",
+        ".fluct-unit",
+        "div[class^=\"fluct-unit\"]",
+        ".fluct-overlay-container",
+        "#fluct-pc-sticky-ad",
+        "#geniee_overlay_outer",
+        "#geniee_overlay",
+        "#gn_interstitial_area",
+        ".gunosy-ads-spot",
+        "div[id^=\"im-\"]:has(a[href^=\"https://sp.i-mobile.co.jp/\"], a[href^=\"https://spad.i-mobile.co.jp/\"], img[src^=\"https://spimg.i-mobile.co.jp/\"])",
+        "a[href^=\"https://px.a8.net/\"]:has(img)",
+        "a[href^=\"http://px.a8.net/\"]:has(img)",
+        "a[href^=\"https://rpx.a8.net/\"]:has(img)",
+        "ins.dmm-widget-placement",
+        "a[href^=\"https://sp.i-mobile.co.jp/\"]:has(img)",
+        "a[href^=\"https://spad.i-mobile.co.jp/\"]:has(img)"
+      ],
+      "notes": "div[id^=\"im-\"] 単独は他の用途の id に当たり得るため、i-mobile のリンク・画像を含むものに限定。A8.net は文中の文字リンクを覆わないよう画像付きに限定。i-mobile の画像リンクは、本文と判断した箱の中にあっても単独で覆えるよう a 要素の判定も持つ"
+    },
+    {
+      "name": "記事下の「おすすめ」型広告（広告の項目だけ。サイト自身のおすすめ記事は対象外）",
+      "sources": [
+        "https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/JapaneseFilter/sections/general_elemhide.txt",
+        "https://raw.githubusercontent.com/easylist/easylist/master/easylist/easylist_general_hide.txt",
+        "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters.txt"
+      ],
+      "selectors": [
+        ".trc_rbox_div .syndicatedItem",
+        ".videoCube.syndicatedItem",
+        ".ob-dynamic-rec-container.ob-p",
+        "._popIn_recommend_article_ad",
+        "._popIn_recommend_article_ad_reserved",
+        "._popIn_recommend_ad_section",
+        "._popIn_infinite_ad",
+        "._popIn_infinite_video",
+        ".logly-lift-ad-ad",
+        ".__uz__third_party_ad",
+        ".amoad_native"
+      ],
+      "notes": "Taboola の .syndicatedItem（スポンサー項目）は公開リストで確認できず、実際のマークアップに基づく。実機で要確認"
+    },
+    {
+      "name": "画面についてくる広告・追従型・記事内動画広告の枠",
+      "sources": [
+        "https://support.ogury.com/web/ad-formats/mobile/thumbnail-direct-integration",
+        "https://raw.githubusercontent.com/easylist/easylist/master/easylist/easylist_general_hide.txt",
+        "https://raw.githubusercontent.com/easylist/easylist/master/easylist/easylist_specific_hide.txt"
+      ],
+      "selectors": [
+        "#zucks_wipead",
+        "[id^=\"zucksad\"]",
+        "#ogy-ad-slot",
+        ".ogy_ad_slot_element",
+        "[id^=\"ogy-root-container\"]",
+        "[id^=\"browsi_wrapper\"]",
+        ".browsi-ad",
+        ".amzn-safe-frame-container",
+        ".teads-inread",
+        ".ad-wrapper",
+        "#criteoAd",
+        ".criteo-ad"
+      ]
+    },
+    {
+      "name": "RISE（Enhance）の全画面広告・MicroAd COMPASS",
+      "sources": [
+        "実機確認（game8.jp、2026-12-10）：div#rise-interstitial-area > div#rise-inters-ads > div#AD_<spot>（MicroAd COMPASS, j.microad.net/js/compass.js, ssp.send.microad.jp）"
+      ],
+      "selectors": [
+        "#rise-inters-ads",
+        ".rise-interstitial-ads",
+        "div[id^=\"AD_\"]:has(img[src^=\"https://ssp.send.microad.jp/\"])"
+      ]
+    },
+    {
+      "name": "実サイト検証で見つけた枠（2026-12-12）",
+      "sources": [
+        "実機相当の検証（スマホ表示）"
+      ],
+      "selectors": [
+        ".logly-lift-ad",
+        ".ca_profitx_ad_container",
+        "#pfx_interstitial",
+        "[id^=\"adstir_inview\"]",
+        "[id^=\"gam-ad-container\"]",
+        "._cm-video._cm-ad-active",
+        ".yads_pickup_infeed_item",
+        ".ArticleBox_ArticleBox__J9urw.Yads",
+        "[id$=\"-ad-parent-detail-page\"]",
+        ".top_ad",
+        ".jack_banner",
+        "div[id^=\"BANNER-\"].DYNAMIC_BANNER",
+        "div[id^=\"BANNER-\"].TARGETING",
+        ".g123_ranking_ad",
+        "div.prBox"
+      ]
+    },
+    {
+      "name": "実サイト検証で見つけた枠（2026-12-13）",
+      "sources": [
+        "実機相当の検証（スマホ表示）"
+      ],
+      "selectors": [
+        ".__uz__article.ad_response",
+        ".kyujinbox-ad",
+        "div.advertisement",
+        ".gdb-ad-footer-creative",
+        ".gdb-feature_tile-item.is-pr",
+        ".advanceItemBox[id^=\"ads_area_\"]",
+        ".koukoku_common_tag",
+        ".article_ad",
+        ".sp_ad_next_menu",
+        "#appmedia_ad_ranking"
+      ]
+    },
+    {
+      "name": "実サイト検証で見つけた枠（2026-12-30・まとめサイト）",
+      "selectors": [
+        "a[href^=\"https://rt.gsspat.jp/\"]:has(img)",
+        "a[href^=\"https://tck.lmadps.jp/\"]:has(img)",
+        ".smp-normal-wrapper",
+        ".yyi-rinker-contents",
+        ".kaerebalink-box",
+        ".booklink-box",
+        ".tomarebalink-box",
+        ".pochipp-box",
+        ".kattene",
+        ".amazonjs_item",
+        "div[id^=\"msmaflink-\"]",
+        ".easyLink-box",
+        ".aawp-product",
+        ".amz-card",
+        "[id^=\"adstirVP\"]"
+      ],
+      "notes": "アフィリエイトの商品カード（Rinker・カエレバ/ヨメレバ・Pochipp・Kattene・AmazonJS・もしもかんたんリンク・AAWP）。記事の中でも中身は広告なので覆う"
+    }
+  ],
+  "adFrameDomainsSources": [
+    "https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/JapaneseFilter/sections/adservers.txt",
+    "https://raw.githubusercontent.com/easylist/easylist/master/easylist/easylist_adservers.txt",
+    "https://raw.githubusercontent.com/prebid/Prebid.js/master/modules/microadBidAdapter.js",
+    "https://raw.githubusercontent.com/prebid/Prebid.js/master/modules/fluctBidAdapter.js",
+    "https://raw.githubusercontent.com/prebid/Prebid.js/master/modules/adgenerationBidAdapter.js",
+    "https://raw.githubusercontent.com/prebid/Prebid.js/master/modules/yieldoneBidAdapter.js",
+    "https://raw.githubusercontent.com/prebid/Prebid.js/master/modules/criteoBidAdapter.js",
+    "https://raw.githubusercontent.com/prebid/Prebid.js/master/modules/teadsBidAdapter.js",
+    "https://raw.githubusercontent.com/prebid/Prebid.js/master/modules/seedtagBidAdapter.js",
+    "https://raw.githubusercontent.com/prebid/Prebid.js/master/modules/oguryBidAdapter.js",
+    "https://raw.githubusercontent.com/prebid/Prebid.js/master/modules/taboolaBidAdapter.js",
+    "https://raw.githubusercontent.com/prebid/Prebid.js/master/modules/amxBidAdapter.js"
+  ],
+  "adFrameDomains": [
+    "doubleclick.net",
+    "googlesyndication.com",
+    "googleadservices.com",
+    "yads.c.yimg.jp",
+    "yads.yahoo.co.jp",
+    "yads.yjtag.yahoo.co.jp",
+    "i-mobile.co.jp",
+    "nend.net",
+    "microad.jp",
+    "microad.net",
+    "adingo.jp",
+    "geniee.jp",
+    "genieesspv.jp",
+    "gsspcln.jp",
+    "gssprt.jp",
+    "socdm.com",
+    "ad-generation.jp",
+    "zucks.net",
+    "amoad.com",
+    "speee-ad.akamaized.net",
+    "taboola.com",
+    "outbrain.com",
+    "criteo.com",
+    "criteo.net",
+    "amazon-adsystem.com",
+    "teads.tv",
+    "seedtag.com",
+    "presage.io",
+    "browsiprod.com",
+    "flux-cdn.com",
+    "impact-ad.jp",
+    "ad.gunosy.com",
+    "ad-stir.com",
+    "adtdp.com",
+    "ladsp.jp",
+    "adnxs.com",
+    "rubiconproject.com",
+    "pubmatic.com",
+    "openx.net",
+    "a-mo.net",
+    "widget-view.dmm.com",
+    "widget-view.dmm.co.jp",
+    "syndicatedsearch.goog",
+    "rise.enhance.co.jp",
+    "gsspat.jp",
+    "lmadps.jp",
+    "adstirservice.com",
+    "zimg.jp",
+    "miyuki-web.net",
+    "adm.shinobi.jp",
+    "jp1media.com",
+    "ad-cheers.com",
+    "ad-optima.com"
+  ],
+  "adWrapperClassPrefixes": [
+    "fluct-unit-"
+  ],
+  "excludeHosts": [
+    "youtube.com",
+    "youtube-nocookie.com",
+    "youtu.be",
+    "nicovideo.jp",
+    "nico.ms",
+    "tver.jp",
+    "abema.tv",
+    "abema.app",
+    "netflix.com",
+    "primevideo.com",
+    "amazon.co.jp/gp/video",
+    "amazon.com/gp/video",
+    "unext.jp",
+    "hulu.jp",
+    "tv.dmm.com",
+    "lemino.docomo.ne.jp",
+    "fod.fujitv.co.jp",
+    "paravi.jp",
+    "video.dmkt-sp.jp",
+    "gyao.yahoo.co.jp",
+    "gyao.jp",
+    "disneyplus.com",
+    "dazn.com",
+    "telasa.jp",
+    "wod.wowow.co.jp",
+    "tv.rakuten.co.jp",
+    "twitch.tv",
+    "amazon.co.jp/prime-video",
+    "amazon.com/prime-video",
+    "plus.nhk.jp",
+    "animestore.docomo.ne.jp",
+    "tv.apple.com",
+    "vimeo.com",
+    "nicochannel.jp",
+    "dailymotion.com",
+    "bilibili.com"
+  ],
+  "adSizes": [
+    [
+      320,
+      50
+    ],
+    [
+      320,
+      100
+    ],
+    [
+      300,
+      50
+    ],
+    [
+      300,
+      100
+    ],
+    [
+      300,
+      250
+    ],
+    [
+      336,
+      280
+    ],
+    [
+      300,
+      600
+    ],
+    [
+      160,
+      600
+    ],
+    [
+      120,
+      600
+    ],
+    [
+      728,
+      90
+    ],
+    [
+      970,
+      90
+    ],
+    [
+      970,
+      250
+    ],
+    [
+      468,
+      60
+    ],
+    [
+      250,
+      250
+    ],
+    [
+      200,
+      200
+    ],
+    [
+      320,
+      480
+    ],
+    [
+      480,
+      320
+    ]
+  ],
+  "pinnedAdSizes": [
+    [
+      215,
+      121
+    ],
+    [
+      215,
+      67
+    ]
+  ],
+  "pinnedAdSizesNotes": "画面の隅に固定される追従ワイプの大きさ。固定された外部の枠は、adSizes かこの大きさ（±3px）のときだけ追従広告とみなす。16:9 の小さな動画の大きさ（200×113, 240×135, 256×144）は、ニュースサイトの固定ミニプレーヤーと同じ大きさになるため入れない（追従型の動画広告は adFrameDomains で拾う）。各社の公式仕様では未確認"
+}
